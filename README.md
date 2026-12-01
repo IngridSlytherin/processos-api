@@ -12,6 +12,7 @@ Projeto criado para praticar o ecossistema Java na prática: orientação a obje
 | Spring Boot 3 / Spring MVC | `controller/ProcessoController.java` |
 | Injeção de dependência (por construtor) | `ProcessoService`, `ProcessoController` |
 | JPA / Hibernate (`@Entity`, `@OneToMany`, `@ManyToOne`, JPQL com `JOIN FETCH`) | `model/`, `repository/` |
+| Migrações de banco com Flyway | `src/main/resources/db/migration/` |
 | Bean Validation (`@NotBlank`, `@Valid`) | `dto/ProcessoRequest.java` |
 | Tratamento de erros global (`@RestControllerAdvice`, `ProblemDetail`) | `exception/TratadorDeErros.java` |
 | JUnit 5 + Mockito (testes de unidade) | `ProcessoServiceTest.java` |
@@ -36,6 +37,17 @@ Regras de negócio implementadas:
 - não pode haver dois processos com o mesmo número;
 - todo processo nasce com a movimentação "Processo distribuído";
 - um processo arquivado não pode ser arquivado de novo nem receber movimentações.
+
+## Migrações (Flyway)
+
+A estrutura do banco é versionada em arquivos SQL, aplicados automaticamente quando a aplicação sobe:
+
+| Versão | Arquivo | O que faz |
+| --- | --- | --- |
+| V1 | `V1__cria_tabelas.sql` | Cria as tabelas `processo` e `movimentacao` e o índice da chave estrangeira |
+| V2 | `V2__dados_iniciais.sql` | Insere 3 processos de exemplo com movimentações |
+
+O Flyway registra o que já rodou na tabela `flyway_schema_history`. Para mudar o banco, cria-se uma nova versão (`V3__...sql`); migrações já aplicadas nunca são editadas.
 
 ## Endpoints
 
@@ -79,7 +91,7 @@ mvn test
 
 ## Próximos passos de estudo
 
-- [ ] Migrações de banco com Flyway
+- [x] Migrações de banco com Flyway
 - [ ] Paginação com `Pageable`
 - [ ] Documentação da API com Swagger (springdoc-openapi)
 - [ ] Uma tela simples com JSF ou Thymeleaf
