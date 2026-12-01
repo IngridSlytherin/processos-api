@@ -1,0 +1,22 @@
+# Sobe a API + um PostgreSQL:  docker compose up --build
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: processos
+      POSTGRES_USER: processos
+      POSTGRES_PASSWORD: processos
+    ports:
+      - "5432:5432"
+
+  api:
+    build: .
+    depends_on:
+      - db
+    environment:
+      SPRING_PROFILES_ACTIVE: postgres
+      DB_URL: jdbc:postgresql://db:5432/processos
+      DB_USER: processos
+      DB_PASSWORD: processos
+    ports:
+      - "8080:8080"
